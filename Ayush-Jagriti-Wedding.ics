@@ -1,0 +1,88 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ayush & Jagriti Wedding//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Ayush & Jagriti Wedding
+X-WR-TIMEZONE:Asia/Kolkata
+BEGIN:VEVENT
+UID:tilak-2027@ayush-jagriti-wedding
+DTSTAMP:20261203T000000Z
+DTSTART:20270130T053000Z
+DTEND:20270130T080000Z
+SUMMARY:Tilak Ceremony — Ayush & Jagriti
+LOCATION:Casaya Inn\, Gomti Nagar\, Lucknow
+DESCRIPTION:Blessings & rituals. Invitation: https://is.gd/WeddingInvitation
+URL:https://is.gd/WeddingInvitation
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:Tilak Ceremony tomorrow
+END:VALARM
+BEGIN:VALARM
+TRIGGER:-PT2H
+ACTION:DISPLAY
+DESCRIPTION:Tilak Ceremony in 2 hours
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:mehendi-2027@ayush-jagriti-wedding
+DTSTAMP:20261203T000000Z
+DTSTART:20270130T133000Z
+DTEND:20270130T173000Z
+SUMMARY:Mehendi & Sangeet — Ayush & Jagriti
+LOCATION:Casaya Inn\, Gomti Nagar\, Lucknow
+DESCRIPTION:Henna\, music & dance. Dress code: shades of green. Invitation: https://is.gd/WeddingInvitation
+URL:https://is.gd/WeddingInvitation
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:Mehendi & Sangeet tomorrow
+END:VALARM
+BEGIN:VALARM
+TRIGGER:-PT2H
+ACTION:DISPLAY
+DESCRIPTION:Mehendi & Sangeet in 2 hours
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:haldi-2027@ayush-jagriti-wedding
+DTSTAMP:20261203T000000Z
+DTSTART:20270131T053000Z
+DTEND:20270131T083000Z
+SUMMARY:Haldi — Ayush & Jagriti
+LOCATION:Casaya Inn\, Gomti Nagar\, Lucknow
+DESCRIPTION:A golden glow of blessings. Dress code: wear yellow. Invitation: https://is.gd/WeddingInvitation
+URL:https://is.gd/WeddingInvitation
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:Haldi tomorrow
+END:VALARM
+BEGIN:VALARM
+TRIGGER:-PT2H
+ACTION:DISPLAY
+DESCRIPTION:Haldi in 2 hours
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:baraat-2027@ayush-jagriti-wedding
+DTSTAMP:20261203T000000Z
+DTSTART:20270131T143000Z
+DTEND:20270131T182900Z
+SUMMARY:Baraat & Wedding — Ayush & Jagriti
+LOCATION:Bundigarh Resort\, Khasra No. 1250\, Ahmamau\, Amar Shaheed Path\, Lucknow\, Uttar Pradesh 226002
+DESCRIPTION:The groom arrives! Dress code: festive. Invitation: https://is.gd/WeddingInvitation
+URL:https://is.gd/WeddingInvitation
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:Baraat & Wedding tomorrow
+END:VALARM
+BEGIN:VALARM
+TRIGGER:-PT2H
+ACTION:DISPLAY
+DESCRIPTION:Baraat & Wedding in 2 hours
+END:VALARM
+END:VEVENT
+END:VCALENDAR

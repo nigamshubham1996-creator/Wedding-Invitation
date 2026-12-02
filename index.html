@@ -454,7 +454,7 @@ section{isolation:isolate}
       </div>
     </div>
     <div class="forever gold" id="forever">Our forever begins</div>
-    <a class="btn" id="calBtn" target="_blank" rel="noopener">Add to calendar</a>
+    <a class="btn" id="calBtn">Add to calendar</a>
     <div class="rule" style="margin-top:20px"><i></i><b></b><i></i></div>
     <div class="small rv">Counting down to forever</div>
     <div class="cd rv d1" id="cd"><div><b>00</b><span>Days</span></div><div><b>00</b><span>Hours</span></div><div><b>00</b><span>Minutes</span></div><div><b>00</b><span>Seconds</span></div></div>
@@ -885,9 +885,14 @@ const Icons = {
 
 /* ---------- links ---------- */
 $('#dirBtn').href = CONFIG.mapsLink;
-$('#calBtn').href = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent(CONFIG.coupleTitle) +
-  '&dates=' + CONFIG.calStart + '/' + CONFIG.calEnd + '&location=' + encodeURIComponent(CONFIG.venueName + ', ' + CONFIG.address) +
-  '&details=' + encodeURIComponent('Mehendi & Sangeet 30 Jan 7 PM · Haldi 31 Jan 11 AM · Baraat 31 Jan 8 PM');
+/* "Add to calendar": a real .ics file, so the phone's own Calendar app opens (not a web page) */
+(() => {
+  const ICS = "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Ayush & Jagriti Wedding//EN\r\nCALSCALE:GREGORIAN\r\nMETHOD:PUBLISH\r\nX-WR-CALNAME:Ayush & Jagriti Wedding\r\nX-WR-TIMEZONE:Asia/Kolkata\r\nBEGIN:VEVENT\r\nUID:tilak-2027@ayush-jagriti-wedding\r\nDTSTAMP:20261203T000000Z\r\nDTSTART:20270130T053000Z\r\nDTEND:20270130T080000Z\r\nSUMMARY:Tilak Ceremony \u2014 Ayush & Jagriti\r\nLOCATION:Casaya Inn\\, Gomti Nagar\\, Lucknow\r\nDESCRIPTION:Blessings & rituals. Invitation: https://is.gd/WeddingInvitation\r\nURL:https://is.gd/WeddingInvitation\r\nBEGIN:VALARM\r\nTRIGGER:-P1D\r\nACTION:DISPLAY\r\nDESCRIPTION:Tilak Ceremony tomorrow\r\nEND:VALARM\r\nBEGIN:VALARM\r\nTRIGGER:-PT2H\r\nACTION:DISPLAY\r\nDESCRIPTION:Tilak Ceremony in 2 hours\r\nEND:VALARM\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:mehendi-2027@ayush-jagriti-wedding\r\nDTSTAMP:20261203T000000Z\r\nDTSTART:20270130T133000Z\r\nDTEND:20270130T173000Z\r\nSUMMARY:Mehendi & Sangeet \u2014 Ayush & Jagriti\r\nLOCATION:Casaya Inn\\, Gomti Nagar\\, Lucknow\r\nDESCRIPTION:Henna\\, music & dance. Dress code: shades of green. Invitation: https://is.gd/WeddingInvitation\r\nURL:https://is.gd/WeddingInvitation\r\nBEGIN:VALARM\r\nTRIGGER:-P1D\r\nACTION:DISPLAY\r\nDESCRIPTION:Mehendi & Sangeet tomorrow\r\nEND:VALARM\r\nBEGIN:VALARM\r\nTRIGGER:-PT2H\r\nACTION:DISPLAY\r\nDESCRIPTION:Mehendi & Sangeet in 2 hours\r\nEND:VALARM\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:haldi-2027@ayush-jagriti-wedding\r\nDTSTAMP:20261203T000000Z\r\nDTSTART:20270131T053000Z\r\nDTEND:20270131T083000Z\r\nSUMMARY:Haldi \u2014 Ayush & Jagriti\r\nLOCATION:Casaya Inn\\, Gomti Nagar\\, Lucknow\r\nDESCRIPTION:A golden glow of blessings. Dress code: wear yellow. Invitation: https://is.gd/WeddingInvitation\r\nURL:https://is.gd/WeddingInvitation\r\nBEGIN:VALARM\r\nTRIGGER:-P1D\r\nACTION:DISPLAY\r\nDESCRIPTION:Haldi tomorrow\r\nEND:VALARM\r\nBEGIN:VALARM\r\nTRIGGER:-PT2H\r\nACTION:DISPLAY\r\nDESCRIPTION:Haldi in 2 hours\r\nEND:VALARM\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:baraat-2027@ayush-jagriti-wedding\r\nDTSTAMP:20261203T000000Z\r\nDTSTART:20270131T143000Z\r\nDTEND:20270131T182900Z\r\nSUMMARY:Baraat & Wedding \u2014 Ayush & Jagriti\r\nLOCATION:Bundigarh Resort\\, Khasra No. 1250\\, Ahmamau\\, Amar Shaheed Path\\, Lucknow\\, Uttar Pradesh 226002\r\nDESCRIPTION:The groom arrives! Dress code: festive. Invitation: https://is.gd/WeddingInvitation\r\nURL:https://is.gd/WeddingInvitation\r\nBEGIN:VALARM\r\nTRIGGER:-P1D\r\nACTION:DISPLAY\r\nDESCRIPTION:Baraat & Wedding tomorrow\r\nEND:VALARM\r\nBEGIN:VALARM\r\nTRIGGER:-PT2H\r\nACTION:DISPLAY\r\nDESCRIPTION:Baraat & Wedding in 2 hours\r\nEND:VALARM\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n";
+  const a = $('#calBtn'), file = 'Ayush-Jagriti-Wedding.ics';
+  a.removeAttribute('target'); a.setAttribute('download', file);
+  if (/^https?:$/.test(location.protocol)) a.href = file;                       // hosted: served as text/calendar -> opens Calendar
+  else a.href = URL.createObjectURL(new Blob([ICS], { type: 'text/calendar;charset=utf-8' })); // opened from a file: build it on the fly
+})();
 
 /* ---------- reveal on scroll ---------- */
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .15 });
