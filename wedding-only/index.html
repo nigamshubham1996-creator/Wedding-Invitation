@@ -357,7 +357,20 @@ section{isolation:isolate}
 .w-who{bottom:-4%}
 .walk-cap{margin-top:12px}
 .w-heart{display:none!important}
-#music{display:none!important}</style>
+#music{display:none!important}
+/* ---- living peacocks: tails shimmer & sway, heads bob (clones of the scene, softly masked) ---- */
+.pk{position:absolute;left:0;right:0;top:84px;aspect-ratio:860/562;z-index:-1;pointer-events:none;overflow:hidden;
+  -webkit-mask-image:linear-gradient(transparent 0,#000 22%,#000 60%,transparent 100%);mask-image:linear-gradient(transparent 0,#000 22%,#000 60%,transparent 100%)}
+.pk i{position:absolute;inset:0;background:var(--pk) 0 0/100% 100% no-repeat;will-change:transform,filter}
+.pk .lt{-webkit-mask-image:radial-gradient(ellipse 13.5% 22% at 16.3% 58.7%,#000 55%,transparent 100%);mask-image:radial-gradient(ellipse 13.5% 22% at 16.3% 58.7%,#000 55%,transparent 100%);transform-origin:25% 45%;animation:pkTailL 5.2s ease-in-out infinite alternate}
+.pk .rt{-webkit-mask-image:radial-gradient(ellipse 10% 20% at 90% 62%,#000 55%,transparent 100%);mask-image:radial-gradient(ellipse 10% 20% at 90% 62%,#000 55%,transparent 100%);transform-origin:81.5% 47%;animation:pkTailR 5.8s ease-in-out -1.7s infinite alternate}
+.pk .lh{-webkit-mask-image:radial-gradient(ellipse 4.8% 7.5% at 31% 35.5%,#000 55%,transparent 100%);mask-image:radial-gradient(ellipse 4.8% 7.5% at 31% 35.5%,#000 55%,transparent 100%);transform-origin:30.8% 38.5%;animation:pkHead 3.6s ease-in-out infinite alternate}
+.pk .rh{-webkit-mask-image:radial-gradient(ellipse 4% 7% at 75% 39.5%,#000 55%,transparent 100%);mask-image:radial-gradient(ellipse 4% 7% at 75% 39.5%,#000 55%,transparent 100%);transform-origin:76.2% 43.8%;animation:pkHead 4.1s ease-in-out -1.2s infinite alternate-reverse}
+@keyframes pkTailL{from{transform:rotate(-2deg);filter:brightness(1) saturate(1)}to{transform:rotate(2.4deg);filter:brightness(1.1) saturate(1.2)}}
+@keyframes pkTailR{from{transform:rotate(2deg);filter:brightness(1) saturate(1)}to{transform:rotate(-2.4deg);filter:brightness(1.1) saturate(1.2)}}
+@keyframes pkHead{from{transform:rotate(-3deg) translateY(.3%)}to{transform:rotate(2.5deg) translateY(-.5%)}}
+@media (prefers-reduced-motion:reduce){.pk{display:none}}
+</style>
 </head>
 <body class="locked">
 
@@ -805,6 +818,7 @@ const Icons = {
   /* sunset scenes as section backdrops */
   $('#cScene').src = SC_MANDAP;
   [['#hero', SC_HERO], ['#fest', SC_PEACOCK], ['#reveal', SC_ARCH], ['#venue', SC_PATH]].forEach(([sel, src]) => { const el = $(sel); if (!el) return; const im = document.createElement('img'); im.className = 'scene'; im.alt = ''; im.setAttribute('aria-hidden', 'true'); im.src = src; el.prepend(im); });
+  { const f = $('#fest'), im = f && f.querySelector('.scene'); if (im) { const pk = document.createElement('div'); pk.className = 'pk'; pk.setAttribute('aria-hidden', 'true'); pk.style.setProperty('--pk', 'url(' + SC_PEACOCK + ')'); pk.innerHTML = '<i class="lt"></i><i class="rt"></i><i class="lh"></i><i class="rh"></i>'; im.after(pk); } }
   $('#wGroom').src = ILL_GROOM; $('#wBride').src = ILL_BRIDE;
   (() => { const w = $('#walk'), c = $('#walkCap'); const io2 = new IntersectionObserver(es => { if (es[0].isIntersecting) { w.classList.add('go'); c.classList.add('go'); io2.disconnect(); } }, { threshold: .35 }); io2.observe(w); })();
   $('#pb2Img').src = ILL_CLOSING;
