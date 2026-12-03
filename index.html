@@ -350,7 +350,7 @@ section{isolation:isolate}
 .w-who{bottom:-4%}
 .walk-cap{margin-top:12px}
 .w-heart{display:none!important}
-</style>
+#music{display:none!important}</style>
 </head>
 <body class="locked">
 
@@ -405,10 +405,7 @@ section{isolation:isolate}
 
 <canvas id="fx"></canvas>
 <div id="decor" class="stage"><div id="roseLayer"></div><svg id="swing" viewBox="0 0 430 86" preserveAspectRatio="none" aria-hidden="true"></svg></div>
-<button id="music" aria-label="Play or pause music" title="Music">
-  <svg viewBox="0 0 24 24" class="on"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg>
-  <svg viewBox="0 0 24 24" class="off"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/><path d="M3 3l18 18"/></svg>
-</button>
+
 
 <main id="app">
 
@@ -900,8 +897,10 @@ document.querySelectorAll('.rv,.rl,.rr,.rz').forEach(el => io.observe(el));
 
 /* ---------- music ---------- */
 const Music = (() => {
-  /* Plays ONLY the embedded song (no synthesized fallback). Tries a blob URL first, then the raw data URI. */
-  let el = null, playing = false, fade = null, usedData = false, blobUrl = '';
+  /* Always-on background song. Plays only the embedded track; starts on the seal tap and keeps itself alive:
+     - if the phone blocks/pauses audio, it resumes on the guest's next touch/scroll/tap
+     - pauses while the tab is hidden and resumes when the guest comes back */
+  let el = null, want = false, usedData = false, armed = false;
   function toBlobUrl() {
     const b64 = CONFIG.musicFile.split(',')[1], bin = atob(b64), u = new Uint8Array(bin.length);
     for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
@@ -909,36 +908,33 @@ const Music = (() => {
   }
   function init() {
     if (el || !CONFIG.musicFile) return;
-    try { blobUrl = toBlobUrl(); } catch (e) { blobUrl = ''; }
-    usedData = !blobUrl;
+    let url = ''; try { url = toBlobUrl(); } catch (e) { url = ''; }
+    usedData = !url;
     el = new Audio(); el.loop = true; el.preload = 'auto'; el.setAttribute('playsinline', ''); el.setAttribute('webkit-playsinline', '');
-    el.src = blobUrl || CONFIG.musicFile;
-    el.addEventListener('error', () => {
-      if (!usedData) { usedData = true; el.src = CONFIG.musicFile; try { el.load(); if (playing) el.play().catch(() => {}); } catch (_) {} }
-      else { playing = false; try { setMusicUI(); } catch (_) {} }
-    });
+    el.src = url || CONFIG.musicFile; try { el.volume = .85; } catch (_) {}
+    el.addEventListener('error', () => { if (!usedData) { usedData = true; el.src = CONFIG.musicFile; try { el.load(); } catch (_) {} if (want) tryPlay(); } });
+    el.addEventListener('pause', () => { if (want && !document.hidden) setTimeout(() => { if (want && el.paused && !document.hidden) tryPlay(); }, 400); }); // phone interruptions
     try { el.load(); } catch (_) {}
   }
+  function arm() {
+    if (armed) return; armed = true;
+    const evs = ['pointerdown', 'touchstart', 'touchend', 'click', 'keydown', 'scroll', 'wheel'];
+    const go = () => { if (want && el && el.paused) { const p = el.play(); if (p && p.then) p.then(() => { armed = false; evs.forEach(e => removeEventListener(e, go, true)); }).catch(() => {}); } else if (el && !el.paused) { armed = false; evs.forEach(e => removeEventListener(e, go, true)); } };
+    evs.forEach(e => addEventListener(e, go, { capture: true, passive: true }));
+  }
+  function tryPlay() {
+    if (!el) return;
+    try { el.volume = .85; } catch (_) {}
+    const p = el.play(); if (p && p.catch) p.catch(() => arm());
+  }
+  document.addEventListener('visibilitychange', () => { if (!el) return; if (document.hidden) el.pause(); else if (want) tryPlay(); });
+  addEventListener('pageshow', () => { if (want) tryPlay(); });
   return {
-    get playing() { return playing; },
+    get playing() { return want && el && !el.paused; },
     preload() { init(); },
-    start() {
-      init(); if (!el) return;
-      clearInterval(fade); try { el.volume = .85; } catch (_) {}
-      playing = true;
-      const pr = el.play(); if (pr && pr.catch) pr.catch(() => { playing = false; try { setMusicUI(); } catch (_) {} });
-    },
-    stop() {
-      if (!el) { playing = false; return; }
-      playing = false; clearInterval(fade);
-      fade = setInterval(() => { try { el.volume = Math.max(0, el.volume - .1); } catch (_) { el.volume = 0; } if (el.volume <= .01) { clearInterval(fade); el.pause(); try { el.volume = .85; } catch (_) {} } }, 50);
-    }
+    start() { init(); if (!el) return; want = true; tryPlay(); arm(); }
   };
 })();
-const mBtn = $('#music');
-function setMusicUI() { mBtn.classList.toggle('muted', !Music.playing); mBtn.classList.toggle('playing', Music.playing); }
-mBtn.addEventListener('click', () => { Music.playing ? Music.stop() : Music.start(); setMusicUI(); });
-document.addEventListener('visibilitychange', () => { if (document.hidden && Music.playing) { Music.stop(); setMusicUI(); } });
 
 /* ---------- typed names ---------- */
 function typeName(el, text, delay = 0) {
@@ -964,7 +960,7 @@ Promise.race([fontsReady, timeout]).then(() => setTimeout(() => { const l = $('#
 function finishOpen() {
   const cv0 = $('#cover'); if (cv0) cv0.remove(); const cu = $('#curtains'); if (cu) cu.remove();
   document.body.classList.remove('locked');
-  $('#decor').classList.add('show'); mBtn.classList.add('show'); setMusicUI(); startFx(); startHero(); burst(innerWidth / 2, innerHeight * .35, 90);
+  $('#decor').classList.add('show'); startFx(); startHero(); burst(innerWidth / 2, innerHeight * .35, 90);
 }
 function openInvite(withMusic) {
   const cover = $('#cover'), curt = $('#curtains'); if (!cover || cover.classList.contains('open')) return;
