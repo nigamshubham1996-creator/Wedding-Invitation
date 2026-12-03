@@ -1,0 +1,27 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ayush & Jagriti Wedding//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Ayush & Jagriti Wedding
+X-WR-TIMEZONE:Asia/Kolkata
+BEGIN:VEVENT
+UID:baraat-2027@ayush-jagriti-wedding
+DTSTAMP:20261203T000000Z
+DTSTART:20270131T143000Z
+SUMMARY:Baraat & Wedding — Ayush & Jagriti
+LOCATION:Bundigarh Resort\, Khasra No. 1250\, Ahmamau\, Amar Shaheed Path\, Lucknow\, Uttar Pradesh 226002
+DESCRIPTION:The groom arrives! Dress code: festive. Invitation: https://nigamshubham1996-creator.github.io/Wedding-Invitation/wedding-only/
+URL:https://nigamshubham1996-creator.github.io/Wedding-Invitation/wedding-only/
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:Baraat & Wedding tomorrow
+END:VALARM
+BEGIN:VALARM
+TRIGGER:-PT2H
+ACTION:DISPLAY
+DESCRIPTION:Baraat & Wedding in 2 hours
+END:VALARM
+END:VEVENT
+END:VCALENDAR
